@@ -67,6 +67,12 @@ const LANDING_SEO_KEYWORDS = [
   "ayollar IT kursi",
   "onlayn platforma",
   "ta'lim sertifikati",
+  "qiz",
+  "qizlar",
+  "qizlar ak",
+  "qizlar academy",
+  "girls academy",
+  "girls akademiyasi",
 ];
 
 const LandingPage: React.FC = () => {
