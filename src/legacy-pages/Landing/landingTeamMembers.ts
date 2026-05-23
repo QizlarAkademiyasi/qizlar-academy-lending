@@ -29,14 +29,14 @@ export const LANDING_TEAM_MEMBERS: LandingTeamMember[] = [
     id: 'marjona-joraqulova',
     gender: 'female',
     name: 'Marjona Jo‘raqulova',
-    role: 'Loyiha koordinatori',
+    role: '👑 Loyiha koordinatori',
     imageFile: 'Marjona Jo\u2018raqulova.png',
   },
   {
     id: 'raximjon-toshpolatov',
     gender: 'male',
     name: 'Raximjon Toshpo‘latov',
-    role: 'Loyihaning moliyaviy tahlili va HR menejeri',
+    role: 'Moliyaviy tahlili va HR menejeri',
     imageFile: 'Rahimjon Tohirovich.png',
   },
   {
@@ -50,7 +50,7 @@ export const LANDING_TEAM_MEMBERS: LandingTeamMember[] = [
     id: 'islom-kamolov',
     gender: 'male',
     name: 'Islom Kamolov',
-    role: 'Loyihaning mobil ilova bosh dasturchisi',
+    role: 'Mobil ilova jamoa rahbari',
     imageFile: 'Islom Kamolov.png',
   },
   {
@@ -65,7 +65,7 @@ export const LANDING_TEAM_MEMBERS: LandingTeamMember[] = [
     id: 'nursultan-suleymanov',
     gender: 'male',
     name: 'Nursultan Suleymanov',
-    role: 'Loyihaning mobil ilova dizayneri',
+    role: 'UX/UI mobil ilova dizayneri',
     imageFile: 'Nursultan Suleymanov.png',
   },
   {
@@ -79,14 +79,14 @@ export const LANDING_TEAM_MEMBERS: LandingTeamMember[] = [
     id: 'abubakr-roziboyev',
     gender: 'male',
     name: 'Abubakr Ro‘ziboyev',
-    role: 'Loyihaning Flutter Developer mutaxassisi',
+    role: 'Flutter Developer mutaxassisi',
     imageFile: 'Abubakr Ro\u2018ziboyev.png',
   },
   {
     id: 'gulgina-raxmatullayeva',
     gender: 'female',
     name: 'Gulgina Raxmatullayeva',
-    role: 'Loyihaning videodarsliklar montaji',
+    role: "Videodarsliklar bo'yicha loyiha meneger",
     imageFile: 'Gulgina Raxmatullayeva.png',
   },
   {
