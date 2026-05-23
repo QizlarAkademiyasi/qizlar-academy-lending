@@ -289,7 +289,7 @@ const LandingPage: React.FC = () => {
     {
       id: 1,
       iconSrc: LANDING_ASSETS.iconCourseIt,
-      title: 'IT va Media',
+      title: 'Model va visajistlik',
       description:
         "Zamonaviy texnologiyalar, grafik dizayn va raqamli marketing olamiga qadam qo'ying. Kelajak kasblarini mutaxassislardan o'rganing.",
       cta: "YO'NALISHNI KO'RISH",
