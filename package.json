@@ -4,6 +4,7 @@
   "private": true,
   "dependencies": {
     "@hookform/resolvers": "^3.3.4",
+    "@opennextjs/cloudflare": "^1.20.2",
     "@radix-ui/react-accordion": "^1.1.2",
     "@radix-ui/react-alert-dialog": "^1.0.5",
     "@radix-ui/react-checkbox": "^1.0.4",
@@ -58,6 +59,9 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:cf": "opennextjs-cloudflare build --dangerouslyUseUnsupportedNextVersion && node scripts/prepare-pages-output.mjs",
+    "preview:cf": "npm run build:cf && opennextjs-cloudflare preview",
+    "deploy:cf": "npm run build:cf && wrangler pages deploy .open-next --project-name=qizlar-academy-lending --branch=main",
     "start": "next start",
     "lint": "next lint"
   },
@@ -101,6 +105,7 @@
     "eslint-config-next": "^16.0.0",
     "postcss": "^8.5.10",
     "puppeteer": "^24.40.0",
-    "tailwindcss": "^3.4.3"
+    "tailwindcss": "^3.4.3",
+    "wrangler": "^4.123.0"
   }
 }
