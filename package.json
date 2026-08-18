@@ -59,9 +59,9 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "build:cf": "opennextjs-cloudflare build --dangerouslyUseUnsupportedNextVersion && node scripts/prepare-pages-output.mjs",
-    "preview:cf": "npm run build:cf && opennextjs-cloudflare preview",
-    "deploy:cf": "npm run build:cf && wrangler pages deploy .open-next --project-name=qizlar-academy-lending --branch=main",
+    "build:cf": "next build",
+    "preview:cf": "npm run build:cf && wrangler pages dev out",
+    "deploy:cf": "npm run build:cf && wrangler pages deploy out --project-name=qizlar-academy-lending --branch=main",
     "start": "next start",
     "lint": "next lint"
   },

@@ -10,7 +10,7 @@ const description =
   "Qizlar Akademiyasi — qizlar va ayollar uchun zamonaviy onlayn ta'lim platformasi. IT kurslari, ingliz tili, dizayn, biznes, SMM, dasturlash, mentorlik, sertifikatli kurslar va o'zbek tilidagi ta'lim dasturlari.";
 
 const siteUrl = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? 'https://qizlarakademiyasi.uz'
+  process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.qizlarakademiyasi.uz'
 ).replace(/\/+$/, '');
 
 export const metadata: Metadata = {

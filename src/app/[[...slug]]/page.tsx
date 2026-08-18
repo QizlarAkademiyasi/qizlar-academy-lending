@@ -5,6 +5,21 @@ type Props = {
   params: Promise<{ slug?: string[] }>;
 };
 
+const staticRoutes = [
+  [],
+  ['about'],
+  ['kurslar'],
+  ['advantages'],
+  ['testimonials'],
+  ['register'],
+];
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return staticRoutes.map((slug) => ({ slug }));
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
 
