@@ -135,6 +135,10 @@ const LandingPage: React.FC = () => {
   // Two-phase transition: first render next slide "offscreen",
   // then in next frame enable CSS transition to slide it in.
   const [isTransitioning, setIsTransitioning] = useState(false);
+  const [playingTestimonial, setPlayingTestimonial] = useState<{
+    key: string;
+    centerOffset: number;
+  } | null>(null);
   const heroRef = useRef<HTMLElement>(null);
   const transitionTimeoutRef = useRef<number | null>(null);
   const transitionRafRef = useRef<number | null>(null);
@@ -338,6 +342,32 @@ const LandingPage: React.FC = () => {
     () => (reduceMotion ? testimonials : [...testimonials, ...testimonials]),
     [reduceMotion, testimonials],
   );
+
+  const playTestimonial = (key: string, button: HTMLButtonElement) => {
+    const card = button.closest<HTMLElement>('.testimonial-card');
+    const wrapper = button.closest<HTMLElement>('.testimonials-track-wrapper');
+
+    if (!card || !wrapper) {
+      setPlayingTestimonial({ key, centerOffset: 0 });
+      return;
+    }
+
+    const cardRect = card.getBoundingClientRect();
+    const wrapperRect = wrapper.getBoundingClientRect();
+    const centerOffset =
+      wrapperRect.left + wrapperRect.width / 2 - (cardRect.left + cardRect.width / 2);
+
+    if (reduceMotion) {
+      wrapper.scrollTo({
+        left: wrapper.scrollLeft - centerOffset,
+        behavior: 'auto',
+      });
+      setPlayingTestimonial({ key, centerOffset: 0 });
+      return;
+    }
+
+    setPlayingTestimonial({ key, centerOffset });
+  };
 
   const partners = [
     { name: 'Yoshlar agentligi', src: '/sponsers/yoshlar_agantligi.svg' },
@@ -681,33 +711,46 @@ const LandingPage: React.FC = () => {
 
           <FadeUp className="testimonials-marquee-fade" margin="-40px">
             <div
-              className={
-                reduceMotion
-                  ? 'testimonials-track-wrapper testimonials-track-wrapper--scrollable'
-                  : 'testimonials-track-wrapper'
-              }
+              className={`${reduceMotion
+                ? 'testimonials-track-wrapper testimonials-track-wrapper--scrollable'
+                : 'testimonials-track-wrapper'
+              }${playingTestimonial ? ' testimonials-track-wrapper--playing' : ''}`}
             >
               <div
-                className={
-                  reduceMotion
-                    ? 'testimonials-track testimonials-track--static'
-                    : 'testimonials-track testimonials-track--marquee'
-                }
+                className={`${reduceMotion
+                  ? 'testimonials-track testimonials-track--static'
+                  : 'testimonials-track testimonials-track--marquee'
+                }${playingTestimonial ? ' testimonials-track--playing' : ''}`}
               >
-                {landingTestimonialsMarquee.map((t, i) => (
-                  <div
-                    key={`${t.youtubeId}-${i}`}
-                    className="testimonial-card testimonial-card-figma testimonial-card--marquee"
-                  >
-                    <TestimonialYoutubeEmbed youtubeId={t.youtubeId} title={t.title} />
-                    <div className="testimonial-author testimonial-author-figma">
-                      <div className="testimonial-author-copy">
-                        <strong className="author-name author-name--video-title">{t.title}</strong>
-                        <span className="author-role">{t.role}</span>
+                {landingTestimonialsMarquee.map((t, i) => {
+                  const testimonialKey = `${t.youtubeId}-${i}`;
+                  const isPlaying = playingTestimonial?.key === testimonialKey;
+
+                  return (
+                    <div
+                      key={testimonialKey}
+                      className={`testimonial-card testimonial-card-figma testimonial-card--marquee${isPlaying ? ' testimonial-card--playing' : ''}`}
+                      style={isPlaying
+                        ? {
+                            '--testimonial-center-offset': `${playingTestimonial.centerOffset}px`,
+                          } as React.CSSProperties
+                        : undefined}
+                    >
+                      <TestimonialYoutubeEmbed
+                        youtubeId={t.youtubeId}
+                        title={t.title}
+                        playing={isPlaying}
+                        onPlay={(button) => playTestimonial(testimonialKey, button)}
+                      />
+                      <div className="testimonial-author testimonial-author-figma">
+                        <div className="testimonial-author-copy">
+                          <strong className="author-name author-name--video-title">{t.title}</strong>
+                          <span className="author-role">{t.role}</span>
+                        </div>
                       </div>
                     </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
           </FadeUp>

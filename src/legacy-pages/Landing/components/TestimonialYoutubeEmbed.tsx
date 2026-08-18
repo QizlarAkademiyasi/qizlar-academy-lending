@@ -1,12 +1,13 @@
-import React, { useState } from 'react';
+import React from 'react';
 
 type Props = {
   youtubeId: string;
   title: string;
+  playing: boolean;
+  onPlay: (button: HTMLButtonElement) => void;
 };
 
-export function TestimonialYoutubeEmbed({ youtubeId, title }: Props) {
-  const [playing, setPlaying] = useState(false);
+export function TestimonialYoutubeEmbed({ youtubeId, title, playing, onPlay }: Props) {
   const thumbSrc = `https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`;
 
   return (
@@ -23,7 +24,7 @@ export function TestimonialYoutubeEmbed({ youtubeId, title }: Props) {
         <button
           type="button"
           className="testimonial-video-launch"
-          onClick={() => setPlaying(true)}
+          onClick={(event) => onPlay(event.currentTarget)}
           aria-label={`${title} — videoni ijro etish`}
         >
           <img src={thumbSrc} alt="" className="testimonial-video-thumb" decoding="async" loading="lazy" />
