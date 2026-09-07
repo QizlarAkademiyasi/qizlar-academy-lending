@@ -1,7 +1,7 @@
 import React, { useMemo, useState, useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Award, Clock, GraduationCap, MessageCircle, type LucideIcon } from 'lucide-react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Seo } from 'components/Seo';
 import { getSiteUrl } from 'config/site';
 import './landing.css';
@@ -131,17 +131,11 @@ const LandingPage: React.FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [currentSlide, setCurrentSlide] = useState(0);
-  const [prevSlide, setPrevSlide] = useState<number | null>(null);
-  // Two-phase transition: first render next slide "offscreen",
-  // then in next frame enable CSS transition to slide it in.
-  const [isTransitioning, setIsTransitioning] = useState(false);
   const [playingTestimonial, setPlayingTestimonial] = useState<{
     key: string;
     centerOffset: number;
   } | null>(null);
   const heroRef = useRef<HTMLElement>(null);
-  const transitionTimeoutRef = useRef<number | null>(null);
-  const transitionRafRef = useRef<number | null>(null);
   const heroDotsRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -192,70 +186,15 @@ const LandingPage: React.FC = () => {
 
   // Auto-slideshow: har 3.5 soniyada rasm almashadi
   useEffect(() => {
-    const clearTransitionTimeout = () => {
-      if (transitionTimeoutRef.current) {
-        window.clearTimeout(transitionTimeoutRef.current);
-        transitionTimeoutRef.current = null;
-      }
-    };
-
-    const clearTransitionRaf = () => {
-      if (transitionRafRef.current) {
-        window.cancelAnimationFrame(transitionRafRef.current);
-        transitionRafRef.current = null;
-      }
-    };
-
     const timer = window.setInterval(() => {
-      setCurrentSlide((prev) => {
-        const nextIndex = (prev + 1) % heroImages.length;
-        setPrevSlide(prev);
-        // Pre-state for CSS
-        setIsTransitioning(false);
-        if (transitionRafRef.current) window.cancelAnimationFrame(transitionRafRef.current);
-        transitionRafRef.current = window.requestAnimationFrame(() => {
-          setIsTransitioning(true);
-          clearTransitionTimeout();
-          transitionTimeoutRef.current = window.setTimeout(() => {
-            setIsTransitioning(false);
-            setPrevSlide(null);
-            transitionTimeoutRef.current = null;
-          }, 700);
-          transitionRafRef.current = null;
-        });
-        return nextIndex;
-      });
+      setCurrentSlide((prev) => (prev + 1) % heroImages.length);
     }, 3500);
 
-    return () => {
-      window.clearInterval(timer);
-      clearTransitionTimeout();
-      clearTransitionRaf();
-    };
+    return () => window.clearInterval(timer);
   }, []);
 
   const goToSlide = (index: number) => {
-    if (transitionTimeoutRef.current) window.clearTimeout(transitionTimeoutRef.current);
-    transitionTimeoutRef.current = null;
-    if (transitionRafRef.current) window.cancelAnimationFrame(transitionRafRef.current);
-    transitionRafRef.current = null;
-
-    setCurrentSlide((prev) => {
-      if (prev === index) return prev;
-      setPrevSlide(prev);
-      return index;
-    });
-
-    setIsTransitioning(false);
-    transitionRafRef.current = window.requestAnimationFrame(() => {
-      setIsTransitioning(true);
-      transitionTimeoutRef.current = window.setTimeout(() => {
-        setIsTransitioning(false);
-        setPrevSlide(null);
-        transitionTimeoutRef.current = null;
-      }, 700);
-      transitionRafRef.current = null;
-    });
+    if (index !== currentSlide) setCurrentSlide(index);
   };
 
   const courses = [
@@ -547,20 +486,22 @@ const LandingPage: React.FC = () => {
             whileHover={reduceMotion ? undefined : { y: -6 }}
           >
             <div className="hero-image-card">
-              {/* Slideshow: /public/lending_images/aeroteach-*.jpg (Figma AeroTeach 43:41 @2x) */}
-              <div className={`hero-slideshow ${isTransitioning ? 'is-transitioning' : ''}`}>
-                {/* Eski rasm (chiqib ketayotgan) */}
-                {prevSlide !== null && (
-                  <div
-                    className="hero-slide slide-prev"
-                    style={{ backgroundImage: `url(${heroImages[prevSlide]})` }}
+              {/* Slideshow: /public/lending_images/teacher-*.jpg */}
+              <div className="hero-slideshow">
+                <AnimatePresence initial={false} mode="sync">
+                  <motion.div
+                    key={currentSlide}
+                    className="hero-slide"
+                    style={{ backgroundImage: `url(${heroImages[currentSlide]})` }}
+                    initial={reduceMotion ? false : { opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={reduceMotion ? undefined : { opacity: 0 }}
+                    transition={{
+                      duration: reduceMotion ? 0 : 1.1,
+                      ease: [0.45, 0, 0.15, 1],
+                    }}
                   />
-                )}
-                {/* Yangi rasm (kirmoqda) */}
-                <div
-                  className={`hero-slide slide-next ${(prevSlide === null || isTransitioning) ? 'slide-active' : ''}`}
-                  style={{ backgroundImage: `url(${heroImages[currentSlide]})` }}
-                />
+                </AnimatePresence>
 
                 <div ref={heroDotsRef} className="slideshow-dots--hero-inner">
                   {heroImages.map((_, i) => (

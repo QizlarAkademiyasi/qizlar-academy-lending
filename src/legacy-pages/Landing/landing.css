@@ -779,7 +779,7 @@
 .hero-slideshow {
   position: relative;
   width: 100%;
-  height: clamp(380px, 64vh, 600px);
+  aspect-ratio: 1 / 1;
   overflow: hidden;
   border-radius: calc(var(--radius-2xl) - 8px);
   transition: transform 0.55s var(--transition-smooth);
@@ -789,35 +789,9 @@
   position: absolute;
   inset: 0;
   background-size: cover;
-  background-position: center top;
+  background-position: center center;
   background-repeat: no-repeat;
-  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), filter 0.85s ease;
-  will-change: transform, opacity;
-}
-
-.hero-slide.slide-prev {
-  opacity: 1;
-  z-index: 1;
-  transform: translate3d(0, 0, 0) scale(1);
-  filter: saturate(1) brightness(1);
-}
-
-.hero-slideshow.is-transitioning .hero-slide.slide-prev {
-  opacity: 0;
-  transform: translate3d(-7%, 0, 0) scale(0.97);
-  filter: saturate(0.8) brightness(0.95);
-}
-
-.hero-slide.slide-next {
-  opacity: 0;
-  z-index: 2;
-  transform: translate3d(7%, 0, 0) scale(1.04);
-  filter: saturate(1.05);
-}
-
-.hero-slide.slide-next.slide-active {
-  opacity: 1;
-  transform: translate3d(0, 0, 0) scale(1);
+  will-change: opacity;
 }
 
 .hero-image-card:hover .hero-slideshow {
@@ -2857,6 +2831,9 @@
 
   .hero-image-wrapper {
     order: -1;
+    max-width: min(100%, 480px);
+    margin-left: auto;
+    margin-right: auto;
   }
 
   .advantages-grid {
@@ -2904,10 +2881,13 @@
 
   .hero-image-wrapper {
     order: -1;
+    max-width: min(100%, 420px);
+    margin-left: auto;
+    margin-right: auto;
   }
 
   .hero-slideshow {
-    height: clamp(310px, 54vh, 440px);
+    aspect-ratio: 1 / 1;
   }
 
   .slideshow-dots--hero-inner {

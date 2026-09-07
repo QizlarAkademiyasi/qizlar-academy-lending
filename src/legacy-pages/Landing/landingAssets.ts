@@ -1,30 +1,23 @@
 /**
- * AeroTeach / landing rasmlari.
- * Hero va trust rasmlari: Figma Frame 1 (node 43:41) — @2x JPEG `/public/lending_images/`.
- * @see https://www.figma.com/design/xiSAea3yCaDNnwuS65G3k6/AeroTeach?node-id=43-41
- *
+ * Landing rasmlari.
+ * Hero slideshow: `/public/lending_images/teacher-*.jpg`
+ * Trust avatarlar: `/public/assets/landing/trust-student-*.jpg`
  * Qolgan ikonalar/sotsial SVG — `/public/assets/landing/`.
  */
 
-const AEROTEACH_FRAME_IMAGE_COUNT = 37;
+const HERO_SLIDE_COUNT = 22;
 
-const aeroteachImagePath = (index1Based: number) =>
-  `/lending_images/aeroteach-${String(index1Based).padStart(2, '0')}.jpg`;
+const teacherImagePath = (index1Based: number) =>
+  `/lending_images/teacher-${index1Based}.jpg`;
 
-const aeroteachHeroSlides = Array.from({ length: AEROTEACH_FRAME_IMAGE_COUNT }, (_, i) =>
-  aeroteachImagePath(i + 1),
+const heroSlides = Array.from({ length: HERO_SLIDE_COUNT }, (_, i) =>
+  teacherImagePath(i + 1),
 );
 
 export const LANDING_ASSETS = {
-  heroMain: aeroteachImagePath(1),
-  heroSlides: aeroteachHeroSlides,
-  trustStudents: [
-    aeroteachImagePath(1),
-    aeroteachImagePath(2),
-    aeroteachImagePath(3),
-    aeroteachImagePath(4),
-    aeroteachImagePath(5),
-  ],
+  heroMain: '/assets/landing/hero-main.jpg',
+  heroSlides,
+  trustStudents: [1, 2, 3, 4, 5].map((n) => `/assets/landing/trust-student-${n}.jpg`),
   statsDivider: '/assets/landing/stats-divider.png',
   iconArrowRight: '/assets/landing/icon-arrow-right.svg',
   iconArrowSmall: '/assets/landing/icon-arrow-small.svg',

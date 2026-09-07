@@ -1,4 +1,9 @@
 import React from 'react';
+import {
+  fallbackYoutubeThumbnail,
+  youtubeThumbnailSrcSet,
+  youtubeThumbnailUrl,
+} from 'utils/youtubeThumbnail';
 
 type Props = {
   youtubeId: string;
@@ -8,7 +13,7 @@ type Props = {
 };
 
 export function TestimonialYoutubeEmbed({ youtubeId, title, playing, onPlay }: Props) {
-  const thumbSrc = `https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`;
+  const thumbSrc = youtubeThumbnailUrl(youtubeId);
 
   return (
     <div className="testimonial-video-frame">
@@ -27,7 +32,16 @@ export function TestimonialYoutubeEmbed({ youtubeId, title, playing, onPlay }: P
           onClick={(event) => onPlay(event.currentTarget)}
           aria-label={`${title} — videoni ijro etish`}
         >
-          <img src={thumbSrc} alt="" className="testimonial-video-thumb" decoding="async" loading="lazy" />
+          <img
+            src={thumbSrc}
+            srcSet={youtubeThumbnailSrcSet(youtubeId)}
+            sizes="(max-width: 768px) 85vw, 320px"
+            alt=""
+            className="testimonial-video-thumb"
+            decoding="async"
+            loading="lazy"
+            onError={(event) => fallbackYoutubeThumbnail(event.currentTarget, youtubeId)}
+          />
           <span className="testimonial-video-play-badge" aria-hidden />
         </button>
       )}
