@@ -168,6 +168,15 @@ const LandingPage: React.FC = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    if (!isMenuOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [isMenuOpen]);
+
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id);
     if (!el) return;
@@ -326,7 +335,7 @@ const LandingPage: React.FC = () => {
   );
 
   return (
-    <div className="landing-page">
+    <div className={`landing-page${isMenuOpen ? ' menu-open' : ''}`}>
       <Seo
         title={
           isCanonicalLanding
@@ -480,9 +489,7 @@ const LandingPage: React.FC = () => {
 
           <motion.div
             className="hero-image-wrapper"
-            initial={reduceMotion ? false : { opacity: 0, x: 60, scale: 0.94 }}
-            animate={{ opacity: 1, x: 0, scale: 1 }}
-            transition={{ duration: 1, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            initial={false}
             whileHover={reduceMotion ? undefined : { y: -6 }}
           >
             <div className="hero-image-card">

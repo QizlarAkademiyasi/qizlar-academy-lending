@@ -186,6 +186,7 @@
   right: 0;
   z-index: 1000;
   padding: 18px 0;
+  padding-top: max(18px, env(safe-area-inset-top, 0px));
   transition: padding var(--transition-smooth), background var(--transition-smooth), box-shadow var(--transition-smooth), border-color var(--transition-smooth);
   background: transparent;
   border-bottom: 1px solid transparent;
@@ -417,7 +418,15 @@
     radial-gradient(ellipse 60% 55% at 8% 110%, rgba(217, 197, 255, 0.45) 0%, transparent 65%),
     radial-gradient(ellipse 50% 40% at 50% 50%, rgba(184, 232, 201, 0.18) 0%, transparent 70%),
     linear-gradient(180deg, #fffaf6 0%, #fff5f9 60%, #f5efff 100%);
-  overflow: hidden;
+  overflow-x: clip;
+  overflow-y: visible;
+}
+
+@supports not (overflow: clip) {
+  .hero-section {
+    overflow-x: hidden;
+    overflow-y: visible;
+  }
 }
 
 .hero-3d-layer {
@@ -579,11 +588,24 @@
 
 .hero-inner {
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  gap: 72px;
+  grid-template-columns: 1fr;
+  gap: 40px;
   align-items: center;
   position: relative;
   z-index: 2;
+}
+
+.hero-inner > .hero-content,
+.hero-inner > .hero-image-wrapper {
+  min-width: 0;
+  width: 100%;
+}
+
+@media (min-width: 1281px) {
+  .hero-inner {
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 72px;
+  }
 }
 
 /* HERO CONTENT */
@@ -689,6 +711,7 @@
   align-items: center;
   gap: 14px;
   margin-top: 38px;
+  flex-wrap: wrap;
 }
 
 .trust-avatars {
@@ -748,6 +771,18 @@
 .hero-image-wrapper {
   position: relative;
   z-index: 3;
+  width: 100%;
+  max-width: min(100%, 520px);
+  margin-inline: auto;
+  order: -1;
+}
+
+@media (min-width: 1281px) {
+  .hero-image-wrapper {
+    order: 0;
+    max-width: 100%;
+    margin-inline: 0;
+  }
 }
 
 .hero-image-card {
@@ -2812,11 +2847,21 @@
 /* ══════════════════════════════════════════
    RESPONSIVE
 ══════════════════════════════════════════ */
-@media (max-width: 1024px) {
+@media (max-width: 1280px) {
   .hero-inner {
-    grid-template-columns: 1fr;
     gap: 48px;
     text-align: center;
+  }
+
+  .hero-title {
+    max-width: min(100%, 640px);
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-badge {
+    margin-left: auto;
+    margin-right: auto;
   }
 
   .hero-buttons,
@@ -2828,12 +2873,49 @@
     margin-left: auto;
     margin-right: auto;
   }
+}
 
-  .hero-image-wrapper {
-    order: -1;
-    max-width: min(100%, 480px);
-    margin-left: auto;
-    margin-right: auto;
+@media (max-width: 1024px) {
+  .courses-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .course-card.bento-it,
+  .course-card.bento-design,
+  .course-card.bento-business,
+  .course-card.bento-growth {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .course-card {
+    padding: 36px;
+  }
+
+  .course-card.bento-it .course-title,
+  .course-card.bento-growth .course-title {
+    font-size: 26px;
+  }
+
+  .course-card.bento-it .course-desc,
+  .course-card.bento-growth .course-desc {
+    font-size: 14.5px;
+  }
+
+  .courses-section,
+  .advantages-section,
+  .testimonials-section,
+  .team-section {
+    padding: 96px 0;
+  }
+
+  .stats-section {
+    padding: 64px 0;
+  }
+
+  .section-header {
+    margin-bottom: 56px;
   }
 
   .advantages-grid {
@@ -2842,10 +2924,17 @@
 }
 
 @media (max-width: 768px) {
+  .landing-page.menu-open {
+    overflow: hidden;
+    touch-action: none;
+  }
+
   .landing-nav {
     display: none;
     position: fixed;
     inset: 0;
+    padding: max(24px, env(safe-area-inset-top, 0px)) max(20px, env(safe-area-inset-right, 0px))
+      max(24px, env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-left, 0px));
     background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(255, 245, 249, 0.96));
     backdrop-filter: blur(28px);
     -webkit-backdrop-filter: blur(28px);
@@ -2872,18 +2961,30 @@
     z-index: 1001;
   }
 
+  .header-inner {
+    gap: 16px;
+  }
+
+  .logo-text {
+    font-size: 17px;
+  }
+
+  .hero-section {
+    min-height: auto;
+    padding: 112px 0 72px;
+  }
+
+  .hero-scroll-indicator {
+    display: none;
+  }
+
   .hero-inner {
-    grid-template-columns: 1fr;
     gap: 40px;
-    text-align: center;
     padding-top: 20px;
   }
 
   .hero-image-wrapper {
-    order: -1;
     max-width: min(100%, 420px);
-    margin-left: auto;
-    margin-right: auto;
   }
 
   .hero-slideshow {
@@ -3005,6 +3106,67 @@
     font-size: 15.5px;
     margin-bottom: 32px;
   }
+
+  .courses-section,
+  .advantages-section,
+  .testimonials-section,
+  .team-section {
+    padding: 72px 0;
+  }
+
+  .stats-section {
+    padding: 48px 0;
+  }
+
+  .section-header {
+    margin-bottom: 44px;
+  }
+
+  .adv-card {
+    padding: 40px 22px 36px;
+  }
+
+  .testimonials-track-wrapper::before,
+  .testimonials-track-wrapper::after,
+  .team-track-wrapper::before,
+  .team-track-wrapper::after {
+    width: min(18vw, 72px);
+  }
+
+  .partners-track-wrapper::before,
+  .partners-track-wrapper::after {
+    width: 72px;
+  }
+
+  .footer-links {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .footer-col {
+    flex: 1 1 140px;
+  }
+}
+
+@media (max-width: 640px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px 0;
+  }
+
+  .stat-card {
+    padding: 20px 12px;
+  }
+
+  .stat-value {
+    font-size: clamp(28px, 8vw, 40px);
+    letter-spacing: -1px;
+  }
+
+  .stat-label {
+    font-size: 10px;
+    letter-spacing: 1.2px;
+  }
 }
 
 @media (max-width: 480px) {
@@ -3013,8 +3175,14 @@
   }
 
   .cta-inner {
-    padding: 44px 22px 40px;
-    border-radius: 26px;
+    padding: 32px 22px;
+    border-radius: 0;
+    width: 100%;
+    max-width: none;
+  }
+
+  .cta-inner::before {
+    border-radius: 0;
   }
 
   .store-badge-img {
@@ -3031,7 +3199,8 @@
   }
 
   .landing-container {
-    padding: 0 18px;
+    padding-left: 18px;
+    padding-right: 18px;
   }
 
   .floating-badge {
@@ -3044,6 +3213,107 @@
 
   .floating-badge span {
     font-size: 10.5px;
+  }
+
+  .hero-title {
+    letter-spacing: -1px;
+    font-size: clamp(32px, 8.5vw, 40px);
+  }
+
+  .hero-desc {
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    max-width: 340px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-buttons .btn-primary,
+  .hero-buttons .btn-outline {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .hero-trust {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .trust-text {
+    text-align: center;
+    max-width: min(100%, 300px);
+  }
+
+  .header-actions .btn-primary {
+    padding: 10px 18px;
+    font-size: 13px;
+  }
+
+  .logo-text {
+    font-size: 15px;
+    line-height: 1.2;
+  }
+
+  .logo-icon-img {
+    width: 28px;
+    height: 28px;
+  }
+
+  .section-title {
+    font-size: clamp(26px, 7vw, 32px);
+    letter-spacing: -1px;
+  }
+
+  .section-desc {
+    font-size: 15px;
+  }
+
+  .course-card {
+    padding: 26px;
+  }
+
+  .course-title {
+    font-size: 20px;
+  }
+
+  .team-card--strip .team-name {
+    font-size: 20px;
+  }
+
+  .store-badges-on-dark {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .footer-links {
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .footer-bottom-inner {
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+@media (max-width: 360px) {
+  .landing-container {
+    padding: 0 14px;
+  }
+
+  .header-actions .btn-primary {
+    padding: 9px 14px;
+    font-size: 12px;
+  }
+
+  .landing-nav a {
+    font-size: 24px;
   }
 }
 
