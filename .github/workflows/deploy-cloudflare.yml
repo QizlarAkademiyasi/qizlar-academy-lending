@@ -34,17 +34,18 @@ jobs:
         env:
           CI: false
           NEXT_PUBLIC_SITE_URL: https://www.qizlarakademiyasi.uz
-          NEXT_PUBLIC_API_BASE_URL: https://back.qizlarakademiyasi.uz/api/v1
+          NEXT_PUBLIC_API_BASE_URL: /api/v1
           NEXT_PUBLIC_UPLOAD_URL: https://pub-b6fcb2447c334506b2c5bc5f9b5e969f.r2.dev
           NEXT_PUBLIC_IMAGE_URL: https://pub-b6fcb2447c334506b2c5bc5f9b5e969f.r2.dev
           REACT_APP_SITE_URL: https://www.qizlarakademiyasi.uz
-          REACT_APP_API_BASE_URL: https://back.qizlarakademiyasi.uz/api/v1
+          REACT_APP_API_BASE_URL: /api/v1
           REACT_APP_UPLOAD_URL: https://pub-b6fcb2447c334506b2c5bc5f9b5e969f.r2.dev
           REACT_APP_IMAGE_URL: https://pub-b6fcb2447c334506b2c5bc5f9b5e969f.r2.dev
+          API_UPSTREAM: https://test.obhavosi.uz
 
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: dd21ed42099c78f971c8cc2fe856e64b
-          command: pages deploy .open-next --project-name=qizlar-academy-lending --branch=main
+          command: pages deploy --project-name=qizlar-academy-lending --branch=main

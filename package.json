@@ -60,7 +60,7 @@
     "dev": "next dev",
     "build": "next build",
     "build:cf": "next build",
-    "preview:cf": "npm run build:cf && wrangler pages dev out",
+    "preview:cf": "npm run build:cf && wrangler pages dev",
     "deploy:cf": "npm run build:cf && wrangler pages deploy out --project-name=qizlar-academy-lending --branch=main",
     "start": "next start",
     "lint": "next lint"

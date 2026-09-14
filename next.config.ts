@@ -31,6 +31,10 @@ const extraDevOrigins =
 
 const discoverLan = process.env.NODE_ENV !== 'production';
 
+const apiUpstream = (
+  process.env.API_UPSTREAM || 'https://test.obhavosi.uz'
+).replace(/\/+$/, '');
+
 const nextConfig: NextConfig = {
   output: 'export',
   trailingSlash: true,
@@ -46,6 +50,20 @@ const nextConfig: NextConfig = {
     ...(discoverLan ? localLanIPv4Addresses() : []),
     ...extraDevOrigins,
   ],
+  ...(process.env.NODE_ENV === 'production'
+    ? {}
+    : {
+        async rewrites() {
+          return {
+            beforeFiles: [
+              {
+                source: '/api/:path*',
+                destination: `${apiUpstream}/api/:path*`,
+              },
+            ],
+          };
+        },
+      }),
 };
 
 export default nextConfig;

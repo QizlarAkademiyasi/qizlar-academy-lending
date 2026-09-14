@@ -27,12 +27,15 @@ npm run start
 
 ## Environment variablelar
 
-Yangi nomlashda `NEXT_PUBLIC_*` ishlatiladi. Orqaga moslik uchun eski `REACT_APP_*` ham qo'llab-quvvatlanadi.
+Brauzer same-origin orqali `/api/v1` ga uradi. Backend manzili faqat serverda (`API_UPSTREAM`) saqlanadi.
 
-- `NEXT_PUBLIC_API_BASE_URL`
+- `NEXT_PUBLIC_API_BASE_URL` — default `/api/v1`
 - `NEXT_PUBLIC_UPLOAD_URL`
 - `NEXT_PUBLIC_IMAGE_URL`
 - `NEXT_PUBLIC_SITE_URL`
+- `API_UPSTREAM` — Cloudflare Pages Function reverse proxy origin. `back.qizlarakademiyasi.uz` sertifikati expired (Cloudflare 526), shuning uchun hozir `https://api.qizlarakademiyasi.uz`.
+
+Orqaga moslik: `REACT_APP_*` ham o‘qiladi.
 
 ## GitHub push
 

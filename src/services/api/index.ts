@@ -7,19 +7,20 @@ const ENV = process.env;
 const stripInvisible = (s?: string) => (s ?? '').replace(/[\u200B-\u200D\uFEFF]/g, '').trim();
 
 /**
- * .env da faqat host berilsa ham to'g'ri ishlashi uchun: .../api/v1 qo'shiladi.
- * Agar allaqachon .../api/vN bilan tugasa, o'zgartirilmaydi.
+ * Same-origin BFF: brauzer `/api/v1` ga uradi, Cloudflare Pages Function
+ * so‘rovni `API_UPSTREAM` ga proxy qiladi. To‘liq backend URL berilsa ham ishlaydi.
  */
 const normalizeApiBase = (input?: string): string => {
-  const fallback = 'https://back.qizlarakademiyasi.uz/api/v1';
+  const fallback = '/api/v1';
   const raw = stripInvisible(input);
   if (!raw) return fallback;
   const base = raw.replace(/\/+$/, '');
+  if (base.startsWith('/')) return /\/api\/v\d+$/i.test(base) ? base : `${base}/api/v1`;
   if (/\/api\/v\d+$/i.test(base)) return base;
   return `${base}/api/v1`;
 };
 
-const defaultApiBase = 'https://back.qizlarakademiyasi.uz/api/v1';
+const defaultApiBase = '/api/v1';
 const defaultR2 = 'https://pub-b6fcb2447c334506b2c5bc5f9b5e969f.r2.dev';
 const apiBaseFromEnv =
   ENV.NEXT_PUBLIC_API_BASE_URL || ENV.REACT_APP_API_BASE_URL;
