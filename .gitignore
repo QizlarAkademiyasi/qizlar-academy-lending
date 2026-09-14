@@ -28,6 +28,7 @@ yarn-error.log*
 .vercel
 .open-next
 .wrangler
+_worker.bundle
 
 # TypeScript build cache
 *.tsbuildinfo

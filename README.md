@@ -37,6 +37,14 @@ Brauzer same-origin orqali `/api/v1` ga uradi. Backend manzili faqat serverda (`
 
 Orqaga moslik: `REACT_APP_*` ham o‘qiladi.
 
+## Cloudflare Pages
+
+`main` ga push qilganda **Cloudflare Git integratsiyasi** build qiladi (`npm ci --legacy-peer-deps && npm run build:cf`, chiqish: `out`) va deploy qiladi.
+
+GitHub Actions (`.github/workflows/deploy-cloudflare.yml`) faqat buildni CI da tekshiradi.
+
+`functions/` uchun alohida `functions/tsconfig.json` (target `ES2022`) — aks holda Pages Functions root `tsconfig.json` (`es5`) tufayli yiqiladi.
+
 ## GitHub push
 
 Clone lokal manbadan olingani uchun `origin` remotingizni GitHub URL ga almashtiring:
