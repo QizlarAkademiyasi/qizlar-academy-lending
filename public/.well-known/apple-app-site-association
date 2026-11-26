@@ -21,7 +21,9 @@
             "/register",
             "/main",
             "/main/*",
-            "/lesson-quiz/*"
+            "/lesson-quiz/*",
+            "/p/*",
+            "/i/*"
           ]
         }
       ]
