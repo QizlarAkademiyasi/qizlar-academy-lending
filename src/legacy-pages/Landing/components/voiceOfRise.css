@@ -1,0 +1,255 @@
+/* ══════════════════════════════════════════
+   VOICE OF RISE — tadbir bo‘limi
+   Ranglar tadbirning o‘zidan: bordo dress-kod, qizil qog‘oz tojlar,
+   oltin sharlar, pushti sovg‘a sumkalari.
+══════════════════════════════════════════ */
+.vor-section {
+  --vor-burgundy: #5a0d1e;
+  --vor-burgundy-deep: #3d0713;
+  --vor-paper: #fff4f5;
+  --vor-tote: #f9c3d8;
+  --vor-gold: #f0c75e;
+  --vor-line: rgba(249, 195, 216, 0.28);
+
+  position: relative;
+  z-index: 2;
+  padding: 104px 0 112px;
+  background: linear-gradient(180deg, var(--vor-burgundy) 0%, var(--vor-burgundy-deep) 100%);
+  color: var(--vor-paper);
+}
+
+/* Qog‘oz toj: baland va past uchlar, buklangan qirralar va toshchalar */
+.vor-section::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% - 14px);
+  height: 64px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 64'%3E%3Cpath fill='%23e02b38' d='M0 18 40 38 80 2 120 38 160 18V64H0Z'/%3E%3Cpath fill='%23c01d2b' d='M0 18 40 38V64H0ZM80 2 120 38V64H80Z'/%3E%3Cg fill='%23fff4f5'%3E%3Ccircle cx='80' cy='25' r='3'/%3E%3Ccircle cx='0' cy='36' r='2'/%3E%3Ccircle cx='160' cy='36' r='2'/%3E%3C/g%3E%3C/svg%3E")
+    center bottom / 160px 64px repeat-x;
+  /* SVG takrorlanganda yuqori chetda chiqadigan ingichka chiziqni yashiradi */
+  clip-path: inset(1px 0 0);
+  pointer-events: none;
+}
+
+/* ── Kirish: matn + asosiy rasm ── */
+.vor-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 64px;
+  align-items: center;
+}
+
+.vor-title {
+  margin: 0 0 22px;
+  font-family: 'Fraunces', 'Outfit', serif;
+  font-size: clamp(32px, 3.7vw, 48px);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.vor-lead {
+  max-width: 46ch;
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--vor-tote);
+}
+
+.vor-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 40px;
+  margin: 36px 0 0;
+  padding-top: 24px;
+  border-top: 1px solid var(--vor-line);
+}
+
+.vor-facts dt {
+  font-size: 14px;
+  color: var(--vor-tote);
+}
+
+.vor-facts dd {
+  margin: 4px 0 0;
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--vor-gold);
+}
+
+.vor-lead-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+}
+
+/* ── Keys savoli ── */
+.vor-case {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  gap: 64px;
+  align-items: end;
+  margin: 88px 0 72px;
+}
+
+.vor-case-label {
+  margin: 0 0 14px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--vor-gold);
+}
+
+.vor-case-question {
+  margin: 0;
+  font-family: 'Fraunces', 'Outfit', serif;
+  font-size: clamp(25px, 2.9vw, 38px);
+  font-weight: 400;
+  line-height: 1.26;
+  letter-spacing: -0.012em;
+  text-wrap: pretty;
+}
+
+.vor-case-notes p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--vor-tote);
+}
+
+.vor-case-notes p + p {
+  margin-top: 14px;
+}
+
+/* ── Galereya ── */
+.vor-gallery {
+  display: grid;
+  gap: 28px;
+}
+
+.vor-row {
+  display: flex;
+  gap: 16px;
+}
+
+.vor-photo {
+  flex: var(--ratio) 1 0;
+  min-width: 0;
+  margin: 0;
+}
+
+.vor-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--ratio);
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.vor-photo figcaption {
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--vor-tote);
+}
+
+.vor-thanks {
+  margin: 56px 0 0;
+  padding-top: 24px;
+  border-top: 1px solid var(--vor-line);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .vor-section {
+    padding: 84px 0 92px;
+  }
+
+  .vor-intro,
+  .vor-case {
+    gap: 40px;
+  }
+
+  .vor-case {
+    align-items: start;
+    margin: 68px 0 56px;
+  }
+
+  .vor-facts {
+    gap: 16px 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  .vor-section {
+    padding: 60px 0 68px;
+  }
+
+  .vor-section::before {
+    height: 48px;
+    background-size: 120px 48px;
+  }
+
+  .vor-intro,
+  .vor-case {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .vor-lead {
+    font-size: 16px;
+  }
+
+  .vor-facts {
+    gap: 16px 32px;
+    margin-top: 28px;
+    padding-top: 20px;
+  }
+
+  .vor-facts dd {
+    font-size: 17px;
+  }
+
+  .vor-case {
+    gap: 24px;
+    margin: 52px 0 44px;
+  }
+
+  /* Telefonda: har qatorda bitta keng rasm + yonma-yon ikkita rasm */
+  .vor-gallery {
+    gap: 22px;
+  }
+
+  .vor-row {
+    flex-wrap: wrap;
+    gap: 22px 12px;
+  }
+
+  .vor-photo {
+    flex: 1 1 calc(50% - 12px);
+  }
+
+  .vor-photo img {
+    aspect-ratio: 1;
+  }
+
+  .vor-row:first-child .vor-photo:last-child,
+  .vor-row:last-child .vor-photo:first-child {
+    flex-basis: 100%;
+  }
+
+  .vor-row:first-child .vor-photo:last-child img,
+  .vor-row:last-child .vor-photo:first-child img {
+    aspect-ratio: var(--ratio);
+  }
+
+  .vor-thanks {
+    margin-top: 40px;
+  }
+}

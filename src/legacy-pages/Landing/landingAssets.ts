@@ -31,4 +31,13 @@ export const LANDING_ASSETS = {
   socialTelegram: '/assets/landing/social-telegram.png',
   socialLinkedin: '/assets/landing/social-linkedin.png',
   ctaArrow: '/assets/landing/cta-arrow.svg',
+  voiceOfRise: {
+    ramka: '/assets/landing/voice-of-rise/ramka.jpg',
+    keysUstida: '/assets/landing/voice-of-rise/keys-ustida.jpg',
+    jamoaviyIsh: '/assets/landing/voice-of-rise/jamoaviy-ish.jpg',
+    hamtashkilotchilar: '/assets/landing/voice-of-rise/hamtashkilotchilar.jpg',
+    taqdirlash: '/assets/landing/voice-of-rise/taqdirlash.jpg',
+    sovgalar: '/assets/landing/voice-of-rise/sovgalar.jpg',
+    tanaffus: '/assets/landing/voice-of-rise/tanaffus.jpg',
+  },
 } as const;

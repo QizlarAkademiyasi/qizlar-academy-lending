@@ -12,6 +12,7 @@ import { FloatingOrnamentLayer } from './components/FemmeOrnaments';
 import { LANDING_ASSETS } from './landingAssets';
 import { LANDING_TESTIMONIAL_VIDEOS } from './landingTestimonialVideos';
 import { TestimonialYoutubeEmbed } from './components/TestimonialYoutubeEmbed';
+import { VoiceOfRiseSection } from './components/VoiceOfRiseSection';
 import {
   LANDING_TEAM_MEMBERS,
   landingTeamMemberImageSrc,
@@ -704,6 +705,9 @@ const LandingPage: React.FC = () => {
           </FadeUp>
         </div>
       </section>
+
+      {/* VOICE OF RISE — hamkorlik tadbiri */}
+      <VoiceOfRiseSection />
 
       {/* TEAM */}
       <section className="team-section" id="team">
